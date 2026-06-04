@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>💖 Романтика 💖</title>
+
+<style>
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+        overflow: hidden;
+        text-align: center;
+        color: white;
+    }
+
+    h1 {
+        margin-top: 80px;
+        font-size: 40px;
+    }
+
+    .question {
+        margin-top: 40px;
+        font-size: 28px;
+    }
+
+    .buttons {
+        margin-top: 30px;
+    }
+
+    button {
+        padding: 15px 25px;
+        margin: 10px;
+        font-size: 18px;
+        border: none;
+        border-radius: 20px;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    button:hover {
+        transform: scale(1.1);
+    }
+
+    .yes { background: #ff4d6d; color: white; }
+    .yes2 { background: #ff85a2; color: white; }
+    .no { background: #444; color: white; }
+
+    #result {
+        margin-top: 40px;
+        font-size: 36px;
+        font-weight: bold;
+        display: none;
+        animation: pop 0.5s ease;
+    }
+
+    @keyframes pop {
+        0% { transform: scale(0); }
+        100% { transform: scale(1); }
+    }
+
+    .heart {
+        position: absolute;
+        color: rgba(255,255,255,0.7);
+        animation: float 6s linear infinite;
+        font-size: 20px;
+    }
+
+    @keyframes float {
+        0% { transform: translateY(100vh); opacity: 1; }
+        100% { transform: translateY(-10vh); opacity: 0; }
+    }
+</style>
+</head>
+
+<body>
+
+<h1>Оля самая прекрасная! 💖</h1>
+
+<div class="question">Оля Даню любит?</div>
+
+<div class="buttons">
+    <button class="yes" onclick="showResult('1')">1. Да</button>
+    <button class="yes2" onclick="showResult('2')">2. Да, безумно!</button>
+    <button class="no" onclick="showResult('3')">3. Нет</button>
+</div>
+
+<div id="result"></div>
+
+<script>
+function showResult(choice) {
+    const res = document.getElementById("result");
+    res.style.display = "block";
+
+    if (choice === '1') {
+        res.innerHTML = "Ок 🙂";
+    }
+
+    if (choice === '2') {
+        res.innerHTML = "Анал)) 💕";
+    }
+
+    if (choice === '3') {
+        res.innerHTML = "😢";
+    }
+}
+
+// сердечки
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "❤";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (10 + Math.random() * 20) + "px";
+    heart.style.animationDuration = (3 + Math.random() * 3) + "s";
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 6000);
+}
+
+setInterval(createHeart, 300);
+</script>
+
+</body>
+</html>
